@@ -8,8 +8,10 @@ The portfolio features the live Integrity Glass client website alongside clearly
 
 The Services page contains the current design, care, and hosting information. The home page provides an overview and links to the relevant service sections.
 
-The Templates page links to three fictional, standalone sample sites in `templates/`: Home Services, Restaurant, and Professional Services. They share `templates/demo.css`, not the marketing site's stylesheet. Each is a static HTML/CSS starting point; adapting a design into a WordPress, Squarespace, or Wix theme requires platform-specific implementation. Sample contact buttons lead to a Pines & Pixels quote, not to real businesses.
+The Templates page links to three fictional, standalone sample sites in `templates/`: Home Services, Restaurant, and Professional Services (shown as a legal practice concept). They share `templates/demo.css`, not the marketing site's stylesheet. Each is a static HTML/CSS starting point; adapting a design into a WordPress, Squarespace, or Wix theme requires platform-specific implementation. Sample contact buttons lead to a Pines & Pixels quote, not to real businesses.
 
-Quote requests include the selected service, sample design, and preferred platform (WordPress, Squarespace, Wix, or Custom HTML/CSS/JS). These choices can be preselected through the `service`, `platform`, and `template` query parameters using an exact matching option value.
+The marketing site progressively enhances page entrances and button hovers with motion. Content remains visible without JavaScript or animation support, and motion is reduced when requested by the visitor's system settings.
+
+Quote requests include the request type, contact details, optional budget, selected hosting or care plan, sample design, and preferred platform (WordPress, Squarespace, Wix, or Custom HTML/CSS/JS). The `service`, `platform`, and `template` query parameters preselect matching choices. Links using a plan name select that plan and the ongoing management request type; the existing `New website design` link value selects New website.
 
 Backups are described as needed and subject to platform capabilities, with the method, retention, and limitations confirmed in the client’s service schedule. Hosting plans and website care packages are separate offerings. Care-plan monthly hours do not roll over. Sample-site photo, contact, and credential areas are clearly marked placeholders and should be replaced with actual business information before reuse.

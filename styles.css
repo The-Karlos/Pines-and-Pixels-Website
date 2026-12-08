@@ -31,7 +31,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .nav > a:not(.button) { color: var(--charcoal); font-size: 14px; font-weight: 700; text-decoration: none; }
 .nav > a:not(.button):hover, .nav > a[aria-current="page"]:not(.button) { color: var(--sage); }
 .menu-toggle { display: none; }
-.button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; padding: 14px 22px; border: 1px solid var(--pine); border-radius: 999px; background: var(--pine); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; padding: 14px 22px; border: 1px solid var(--pine); border-radius: 999px; background: var(--pine); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
 .button:hover { background: #285548; }
 .button:disabled { opacity: .6; cursor: not-allowed; }
 .button-small { min-height: 43px; padding: 11px 17px; gap: 18px; }
@@ -39,6 +39,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .button-outline:hover { background: var(--pine); color: #fff; }
 .button-light { border-color: var(--paper); background: var(--paper); color: var(--pine); }
 .button-light:hover { background: var(--cream); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:not(:disabled):hover { transform: scale(1.035); }
+}
 .text-link { display: inline-flex; gap: 16px; align-items: center; color: var(--pine); font-size: 14px; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--sage); padding-bottom: 5px; }
 .text-link:hover { color: var(--sage); }
 .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--pine); font-size: 11px; font-weight: 700; letter-spacing: .12em; line-height: 1.4; }

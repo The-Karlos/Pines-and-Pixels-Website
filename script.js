@@ -15,13 +15,66 @@ document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
 
+if (window.matchMedia && typeof Element.prototype.animate === 'function') {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const activeAnimations = new Set();
+  const reveal = (element, horizontal = false) => {
+    if (reducedMotion.matches) return;
+    const animation = element.animate(
+      [
+        { opacity: 0.25, transform: horizontal ? 'translateX(24px)' : 'translateY(14px)' },
+        { opacity: 1, transform: 'translate(0, 0)' }
+      ],
+      { duration: 550, easing: 'ease-out' }
+    );
+    activeAnimations.add(animation);
+    animation.onfinish = animation.oncancel = () => activeAnimations.delete(animation);
+  };
+
+  if (!reducedMotion.matches) {
+    document.querySelectorAll('.hero-copy, .hero-sample').forEach((element) => reveal(element, true));
+    const sections = document.querySelectorAll('main > section:not(.hero)');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            reveal(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      sections.forEach((section) => observer.observe(section));
+    } else {
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top < window.innerHeight) reveal(section);
+      });
+    }
+  }
+  if (typeof reducedMotion.addEventListener === 'function') {
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) activeAnimations.forEach((animation) => animation.cancel());
+    });
+  }
+}
+
 const quoteForm = document.querySelector('#quote-form');
 if (quoteForm) {
   const preparedMessage = document.querySelector('#prepared-message');
   const emailCopy = document.querySelector('#email-copy');
   const submitButton = quoteForm.querySelector('button[type="submit"]');
   const parameters = new URLSearchParams(window.location.search);
-  for (const name of ['service', 'platform', 'template']) {
+  const service = quoteForm.elements.namedItem('service');
+  const plan = quoteForm.elements.namedItem('plan');
+  const selectedService = parameters.get('service');
+  if (selectedService === 'New website design') {
+    service.value = 'New website';
+  } else if (selectedService && Array.from(service.options).some((option) => option.value === selectedService)) {
+    service.value = selectedService;
+  } else if (selectedService && Array.from(plan.options).some((option) => option.value === selectedService)) {
+    service.value = 'Ongoing website management';
+    plan.value = selectedService;
+  }
+  for (const name of ['platform', 'template']) {
     const field = quoteForm.elements.namedItem(name);
     const selected = parameters.get(name);
     if (selected && Array.from(field.options).some((option) => option.value === selected)) {
@@ -47,17 +100,20 @@ if (quoteForm) {
     const subject = `Website quote request: ${value('service')}`;
     const body = [
       `Name: ${value('name')}`,
-      `Email: ${value('email')}`,
       `Business: ${value('business')}`,
+      `Email: ${value('email')}`,
+      `Phone: ${value('phone')}`,
       `Current website: ${value('website')}`,
-      `Service: ${value('service')}`,
+      `Request type: ${value('service')}`,
+      `Hosting or care plan: ${value('plan')}`,
       `Preferred platform: ${value('platform')}`,
       `Sample design: ${value('template')}`,
       `Website size: ${value('size')}`,
       `Approximate pages: ${value('pages')}`,
       `Ideal timeline: ${value('timeline')}`,
+      `Approximate budget: ${value('budget')}`,
       '',
-      'Project details:',
+      'Anything else:',
       value('details')
     ].join('\r\n');
     emailCopy.value = `To: pinesnpixels@gmail.com\r\nSubject: ${subject}\r\n\r\n${body}`;
