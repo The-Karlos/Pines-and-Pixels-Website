@@ -12,6 +12,8 @@ The Templates page links to three fictional, standalone sample sites in `templat
 
 The marketing site progressively enhances page entrances and button hovers with motion. Content remains visible without JavaScript or animation support, and motion is reduced when requested by the visitor's system settings.
 
+Every page loads the `GTM-K6G96LZS` Google Tag Manager container. To record analytics, configure and publish an analytics tag and page-view trigger in that container; the container snippet alone does not establish an analytics property. Review privacy notice and consent requirements before enabling tracking, and avoid sending quote-form details to analytics.
+
 Quote requests include the request type, contact details, optional budget, selected hosting or care plan, sample design, and preferred platform (WordPress, Squarespace, Wix, or Custom HTML/CSS/JS). The `service`, `platform`, and `template` query parameters preselect matching choices. Links using a plan name select that plan and the ongoing management request type; the existing `New website design` link value selects New website.
 
 Backups are described as needed and subject to platform capabilities, with the method, retention, and limitations confirmed in the client’s service schedule. Hosting plans and website care packages are separate offerings. Care-plan monthly hours do not roll over. Sample-site photo, contact, and credential areas are clearly marked placeholders and should be replaced with actual business information before reuse.
