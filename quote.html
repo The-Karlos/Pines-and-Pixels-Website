@@ -7,8 +7,9 @@
   <link rel="icon" type="image/webp" href="assets/pine_and_pixel_favicon.webp"><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Pines & Pixels home"><img src="assets/pine_and_pixel_simplified.webp" alt=""><span>Pines <span class="brand-amp">&amp;</span> Pixels<small>WEB DESIGN &amp; CARE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <span aria-hidden="true">☰</span></button><nav id="primary-nav" class="nav" aria-label="Main navigation"><a href="index.html#services">Services</a><a href="about.html">About Us</a><a href="portfolio.html">Portfolio</a><a href="templates.html">Templates</a><a href="faq.html">FAQ</a><a class="button button-small" href="quote.html" aria-current="page">Request a quote <span aria-hidden="true">↗</span></a></nav></div></header>
-  <main>
+  <main id="main-content">
     <section class="page-hero quote-hero"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> LET’S GET TO KNOW EACH OTHER</div><h1>Tell us about<br><em>your website.</em></h1><p>Share a few details to prepare a quote request. You don’t need to have everything figured out.</p></div></section>
     <section class="section quote-section"><div class="container quote-layout">
       <form class="quote-form" id="quote-form">
@@ -18,7 +19,7 @@
           <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization"></div>
           <div class="field"><label for="website">Current website, if you have one</label><input id="website" name="website" type="url" placeholder="https://"></div>
-          <div class="field"><label for="service">What can we help with? *</label><select id="service" name="service" required><option value="">Select a service</option><option>Basic Website Care</option><option>Website Management</option><option>Growth &amp; Optimization</option><option>New website design</option><option>Something else / not sure yet</option></select></div>
+          <div class="field"><label for="service">What can we help with? *</label><select id="service" name="service" required><option value="">Select a service</option><optgroup label="Website care"><option>Basic Website Care</option><option>Website Management</option><option>Growth &amp; Optimization</option></optgroup><optgroup label="Website hosting"><option>Hosting Only</option><option>Hosting &amp; Maintenance</option><option>Fully Managed Website</option></optgroup><option>New website design</option><option>Something else / not sure yet</option></select></div>
           <div class="field"><label for="platform">Preferred website platform</label><select id="platform" name="platform"><option value="">Help me choose / no preference</option><option>WordPress</option><option>Squarespace</option><option>Wix</option><option>Custom HTML/CSS/JS</option></select></div>
           <div class="field full"><label for="template">A sample design you like</label><select id="template" name="template"><option value="">No template / something unique</option><option>Home Services - Hearth &amp; Hammer</option><option>Restaurant - Juniper Table</option><option>Professional Services - Northline Advisory</option></select></div>
           <div class="field"><label for="size">How large is your website?</label><select id="size" name="size"><option value="">Select an option</option><option>Very small / simple</option><option>Small</option><option>Medium</option><option>Large / complex</option><option>Not sure yet</option></select></div>
