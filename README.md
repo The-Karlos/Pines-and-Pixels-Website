@@ -4,7 +4,9 @@ Open `run-local.bat` to view the site in your default browser. No installation o
 
 The quote form opens a prefilled message addressed to `pinesnpixels@gmail.com` in the visitor's configured email app. The visitor must review and send it; the site does not send emails automatically. After preparing an email, the form also displays the message for visitors to copy into webmail or another email app. Hosting a form service or backend would be necessary for direct submission.
 
-The portfolio intentionally contains no invented client projects. Add real projects and an introduction or service area when they are ready to share.
+The portfolio features the live Integrity Glass client website alongside clearly labeled fictional concepts. Add further client projects and an introduction or service area when they are ready to share.
+
+The Services page contains the current design, care, and hosting information. The home page provides an overview and links to the relevant service sections.
 
 The Templates page links to three fictional, standalone sample sites in `templates/`: Home Services, Restaurant, and Professional Services. They share `templates/demo.css`, not the marketing site's stylesheet. Each is a static HTML/CSS starting point; adapting a design into a WordPress, Squarespace, or Wix theme requires platform-specific implementation. Sample contact buttons lead to a Pines & Pixels quote, not to real businesses.
 
