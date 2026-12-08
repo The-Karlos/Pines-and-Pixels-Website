@@ -18,21 +18,28 @@ document.querySelectorAll('[data-year]').forEach((element) => {
 if (window.matchMedia && typeof Element.prototype.animate === 'function') {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const activeAnimations = new Set();
-  const reveal = (element, horizontal = false) => {
+  const reveal = (element, horizontal = false, delay = 0) => {
     if (reducedMotion.matches) return;
     const animation = element.animate(
       [
-        { opacity: 0.25, transform: horizontal ? 'translateX(24px)' : 'translateY(14px)' },
+        { opacity: horizontal ? 0.1 : 0.25, transform: horizontal ? 'translateX(48px)' : 'translateY(14px)' },
         { opacity: 1, transform: 'translate(0, 0)' }
       ],
-      { duration: 550, easing: 'ease-out' }
+      { duration: horizontal ? 850 : 550, delay, easing: 'ease-out', fill: 'backwards' }
     );
     activeAnimations.add(animation);
     animation.onfinish = animation.oncancel = () => activeAnimations.delete(animation);
   };
 
   if (!reducedMotion.matches) {
-    document.querySelectorAll('.hero-copy, .hero-sample').forEach((element) => reveal(element, true));
+    const revealHomeHero = () => {
+      document.querySelectorAll('.hero-copy, .hero-sample').forEach((element, index) => reveal(element, true, index * 90));
+    };
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(revealHomeHero);
+    } else {
+      revealHomeHero();
+    }
     const sections = document.querySelectorAll('main > section:not(.hero)');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {

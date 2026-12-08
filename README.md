@@ -10,7 +10,7 @@ The Services page contains the current design, care, and hosting information. Th
 
 The Templates page links to three fictional, standalone sample sites in `templates/`: Home Services, Restaurant, and Professional Services (shown as a legal practice concept). They share `templates/demo.css`, not the marketing site's stylesheet. Each is a static HTML/CSS starting point; adapting a design into a WordPress, Squarespace, or Wix theme requires platform-specific implementation. Sample contact buttons lead to a Pines & Pixels quote, not to real businesses.
 
-The marketing site progressively enhances page entrances and button hovers with motion. Content remains visible without JavaScript or animation support, and motion is reduced when requested by the visitor's system settings.
+The marketing site progressively enhances page entrances and button hovers with motion. On the home page, the hero content fades in from the right. Content remains visible without JavaScript or animation support, and motion is reduced when requested by the visitor's system settings.
 
 Every page loads the `GTM-K6G96LZS` Google Tag Manager container. To record analytics, configure and publish an analytics tag and page-view trigger in that container; the container snippet alone does not establish an analytics property. Review privacy notice and consent requirements before enabling tracking, and avoid sending quote-form details to analytics.
 
