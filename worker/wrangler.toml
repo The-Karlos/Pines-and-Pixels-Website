@@ -1,0 +1,16 @@
+name = "pines-pixels-quote"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://pinesandpixelsweb.com,https://www.pinesandpixelsweb.com"
+TO_EMAIL = "pinesnpixels@gmail.com"
+FROM_EMAIL = "Pines & Pixels Quotes <quotes@mail.pinesandpixelsweb.com>"
+
+[[ratelimits]]
+name = "QUOTE_RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60

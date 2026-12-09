@@ -1,0 +1,3 @@
+RESEND_API_KEY=re_your_api_key
+FROM_EMAIL=Pines & Pixels Quotes <onboarding@resend.dev>
+ALLOWED_ORIGINS=null,http://localhost:8080

@@ -89,6 +89,21 @@ if (quoteForm) {
     }
   }
 
+  const endpoint = (quoteForm.dataset.endpoint || '').trim();
+  const status = document.querySelector('#form-status');
+  const buttonLabel = submitButton.querySelector('.button-label');
+  const mailtoLink = document.querySelector('#mailto-link');
+  if (endpoint) {
+    buttonLabel.textContent = 'Send my request';
+    document.querySelector('#form-note').textContent =
+      'Your request is sent straight to our inbox, and we’ll reply to the email address you provide.';
+  }
+  const showStatus = (message, tone) => {
+    status.textContent = message;
+    status.dataset.tone = tone;
+    status.hidden = false;
+  };
+
   submitButton.disabled = false;
   document.querySelector('#quote-script-notice').hidden = true;
   quoteForm.addEventListener('input', (event) => {
@@ -100,8 +115,7 @@ if (quoteForm) {
     preparedMessage.hidden = true;
   });
 
-  quoteForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+  const prepareEmail = (openEmailApp) => {
     const fields = new FormData(quoteForm);
     const value = (name) => String(fields.get(name) || '').trim() || 'Not provided';
     const subject = `Website quote request: ${value('service')}`;
@@ -123,8 +137,49 @@ if (quoteForm) {
       'Anything else:',
       value('details')
     ].join('\r\n');
+    const mailto = `mailto:pinesnpixels@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     emailCopy.value = `To: pinesnpixels@gmail.com\r\nSubject: ${subject}\r\n\r\n${body}`;
+    mailtoLink.href = mailto;
     preparedMessage.hidden = false;
-    window.location.href = `mailto:pinesnpixels@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (openEmailApp) window.location.href = mailto;
+  };
+
+  quoteForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!endpoint) {
+      prepareEmail(true);
+      return;
+    }
+
+    preparedMessage.hidden = true;
+    submitButton.disabled = true;
+    buttonLabel.textContent = 'Sending…';
+    showStatus('Sending your request…', 'pending');
+    const payload = Object.fromEntries(new FormData(quoteForm));
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeout = controller ? setTimeout(() => controller.abort(), 15000) : null;
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(response.status < 500 && result.error ? result.error : '');
+      quoteForm.reset();
+      showStatus('Thank you! Your request was sent. We’ll be in touch soon.', 'success');
+    } catch (error) {
+      prepareEmail(false);
+      const reason = error && error.name !== 'AbortError' && error.message ? `${error.message} ` : '';
+      showStatus(
+        `${reason}We couldn’t send your request automatically. Your message is ready below so you can email it instead.`,
+        'error'
+      );
+    } finally {
+      if (timeout) clearTimeout(timeout);
+      submitButton.disabled = false;
+      buttonLabel.textContent = 'Send my request';
+    }
   });
 }
