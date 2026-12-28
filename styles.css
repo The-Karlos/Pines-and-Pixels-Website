@@ -248,16 +248,49 @@ h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
 .cta-cream h2 em { color: #40604a; }
 .cta-cream p { color: #5d6356; }
 
-/* Homepage header artwork hero: Header.png has its headline baked in, so it
-   renders uncropped at its natural 2:1 ratio (max 1200px, its native width)
-   on a cream section that matches the artwork. The quote button overlays the
-   bottom center, over the artwork's dark pine strip. */
+/* Homepage header artwork hero: the artwork shows the headline baked in, but
+   the H1 is overlaid on top of the image, centered. The wide file is used on
+   desktop; Header-mobile.webp is used below 700px. The quote button overlays
+   the bottom center, over the artwork's dark pine strip. */
 .hero-photo { background: var(--white); overflow: hidden; }
 .hero-media { position: relative;  margin: 0 auto; overflow: hidden; background: var(--cream); }
+.hero-art { position: relative; }
 .hero-media img { width: 100%; height: auto; }
+.hero-headline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  margin: 0;
+  max-width: min(860px, 92%);
+  text-align: center;
+  font-size: clamp(28px, 5vw, 56px);
+}
 .hero-quote-button { position: absolute; z-index: 2; left: 50%; bottom: 20%; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 10px 24px rgba(23, 60, 50, .35); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-quote-button.button:hover { transform: translateX(-50%) scale(1.035); }
+}
+/* Shrink the headline back down as the viewport narrows (about 1200px). */
+@media (max-width: 1200px) {
+  .hero-headline { font-size: clamp(30px, 4.5vw, 44px); }
+}
+/* From about 1000px down (until the mobile image takes over at 700px), drop
+   the quote button below the header image, above the copy. */
+@media (max-width: 1000px) and (min-width: 701px) {
+  .hero-quote-button {
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    display: block;
+    width: max-content;
+    margin: 24px auto 0;
+    box-shadow: none;
+  }
+  .hero-quote-button.button:hover { transform: none; }
+  /* The button now sits below the image, so match the page background there. */
+  .hero-media { background: var(--paper); }
 }
 .hero-copy-wrap { padding-top: 44px; padding-bottom: 48px; }
 .hero-copy-intro { max-width: 720px; margin: 0 auto; text-align: center; }

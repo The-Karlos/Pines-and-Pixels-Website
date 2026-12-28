@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/Header-wide.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/Header-mobile.webp" media="(max-width: 700px)">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script type="application/ld+json">
@@ -89,13 +90,18 @@
 
   <main id="main-content">
     <section class="hero-photo">
-      <!-- The headline is baked into the artwork; the visually hidden H1 below carries the same text. -->
+      <!-- The H1 is overlaid on top of the artwork, centered. Header-mobile is used on small screens. -->
       <div class="hero-media">
-        <img src="assets/Header-wide.webp" alt="Pines & Pixels header artwork" width="full" height="600" fetchpriority="high">
+        <div class="hero-art">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/Header-mobile.webp">
+            <img src="assets/Header-wide.webp" alt="Pines & Pixels header artwork" fetchpriority="high">
+          </picture>
+          <h1 class="hero-headline">Your business deserves a place to grow online</h1>
+        </div>
         <a class="button button-dark hero-quote-button" href="quote.html">Request a quote <span aria-hidden="true">↗</span></a>
       </div>
       <div class="container hero-copy-wrap">
-        <h1 class="visually-hidden">Your business deserves a place to grow online</h1>
         <div class="container prose" style="max-width:760px">
         <p>When somebody in Middle Georgia searches for what you do, your website should come up, make sense fast, and make it easy to call you. That’s the whole job. We’ll design your site, host it if you want us to, and look after it month to month — so the tech stays off your plate and you can get back to work.</p>
           <div class="hero-actions">
