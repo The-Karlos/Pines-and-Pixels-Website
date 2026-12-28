@@ -252,7 +252,7 @@ h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
    renders uncropped at its natural 2:1 ratio (max 1200px, its native width)
    on a cream section that matches the artwork. The quote button overlays the
    bottom center, over the artwork's dark pine strip. */
-.hero-photo { background: var(--cream); overflow: hidden; }
+.hero-photo { background: var(--white); overflow: hidden; }
 .hero-media { position: relative;  margin: 0 auto; overflow: hidden; background: var(--cream); }
 .hero-media img { width: 100%; height: auto; }
 .hero-quote-button { position: absolute; z-index: 2; left: 50%; bottom: 20%; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 10px 24px rgba(23, 60, 50, .35); }
