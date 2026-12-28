@@ -1,7 +1,7 @@
 const MAX_BODY_BYTES = 20_000;
 const RESEND_URL = 'https://api.resend.com/emails';
 
-const REQUEST_TYPES = ['New website', 'Existing website improvements', 'Ongoing website management'];
+const REQUEST_TYPES = ['New website', 'Existing website improvements', 'Ongoing website management', 'Free Online Checkup'];
 
 const FIELDS = [
   ['name', 'Name', { required: true, max: 120 }],

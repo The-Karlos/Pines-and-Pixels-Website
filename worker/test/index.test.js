@@ -5,7 +5,7 @@ import worker from '../src/index.js';
 const ORIGIN = 'https://pinesandpixelsweb.com';
 const env = {
   ALLOWED_ORIGINS: `${ORIGIN},https://www.pinesandpixelsweb.com`,
-  TO_EMAIL: 'pinesnpixels@gmail.com',
+  TO_EMAIL: 'ben.deloach@pinesandpixelsweb.com',
   FROM_EMAIL: 'Quotes <quotes@pinesandpixelsweb.com>',
   RESEND_API_KEY: 're_test'
 };
@@ -48,7 +48,7 @@ test('sends a valid quote through Resend with reply-to set', async () => {
   assert.equal(calls[0].url, 'https://api.resend.com/emails');
   assert.equal(calls[0].init.headers.Authorization, 'Bearer re_test');
   const sent = JSON.parse(calls[0].init.body);
-  assert.deepEqual(sent.to, ['pinesnpixels@gmail.com']);
+  assert.deepEqual(sent.to, ['ben.deloach@pinesandpixelsweb.com']);
   assert.equal(sent.reply_to, 'jane@example.com');
   assert.equal(sent.subject, 'Website quote request: New website - Doe Bcc: x@evil.test');
   assert.match(sent.text, /Anything else:\nLine one\nLine two/);
@@ -101,6 +101,26 @@ test('returns 429 when the rate limiter blocks the client', async () => {
   const limited = { ...env, QUOTE_RATE_LIMITER: { limit: async () => ({ success: false }) } };
   assert.equal((await worker.fetch(post(valid), limited)).status, 429);
   assert.equal(calls.length, 0);
+});
+
+test('sends a free checkup request with blank fields listed as not provided', async () => {
+  const calls = mockResend();
+  const checkup = {
+    name: 'Jane Doe',
+    business: 'Doe Plumbing',
+    email: 'jane@example.com',
+    website: '',
+    service: 'Free Online Checkup',
+    details: 'Google listing has old hours.'
+  };
+  const response = await worker.fetch(post(checkup), env);
+  assert.equal(response.status, 200);
+  assert.equal(calls.length, 1);
+  const sent = JSON.parse(calls[0].init.body);
+  assert.equal(sent.subject, 'Website quote request: Free Online Checkup - Doe Plumbing');
+  assert.match(sent.text, /Current website: Not provided/);
+  assert.match(sent.text, /Preferred platform: Not provided/);
+  assert.match(sent.text, /Anything else:\nGoogle listing has old hours\./);
 });
 
 test('returns a generic 502 when Resend fails', async () => {
