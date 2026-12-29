@@ -295,7 +295,7 @@ h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
 /* On mobile, nudge the overlaid H1 down slightly so the logo at the top of
    the artwork does not overlap it. */
 @media (max-width: 700px) {
-  .hero-headline { top: calc(50% + 10px); }
+  .hero-headline { top: calc(50% + 25px); }
 }
 .hero-copy-wrap { padding-top: 44px; padding-bottom: 48px; }
 .hero-copy-intro { max-width: 720px; margin: 0 auto; text-align: center; }
