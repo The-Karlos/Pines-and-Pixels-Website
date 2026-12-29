@@ -328,6 +328,16 @@ h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
 .gbp-actions .button { min-height: 44px; padding: 10px 18px; }
 .gbp-note { margin: 14px 0 0; color: #6a756c; font-size: 12px; }
 
+/* Homepage Google review section: a review-link button beside a tappable/
+   scannable QR card. The QR PNG encodes the same g.page review URL. */
+.review-section { background: #f0f1e8; }
+.review-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 56px; }
+.review-grid > div:first-child > p { max-width: 480px; color: #536158; }
+.review-qr-card { justify-self: center; width: min(320px, 100%); padding: 28px; border: 1px solid #dfe3d9; border-radius: 24px; background: #fff; box-shadow: 0 8px 30px rgba(23, 60, 50, .05); text-align: center; }
+.review-qr-link { display: inline-block; line-height: 0; }
+.review-qr-link img { width: 185px; height: 185px; margin: 0 auto; }
+.review-qr-caption { margin: 18px 0 0; color: #536158; font-size: 14px; line-height: 1.6; }
+
 /* Starter Website page */
 .photo-slot { display: flex; flex-direction: column; justify-content: end; min-height: 220px; padding: 24px; border: 2px dashed #9db29c; border-radius: 20px; background: #eef0e5; color: var(--pine); }
 .photo-slot strong { font-family: "DM Serif Display", Georgia, serif; font-size: 24px; font-weight: 400; }
@@ -361,7 +371,7 @@ h1, h2, h3 { text-wrap: balance; }
   .hero-grid { gap: 35px; }
   .intro-grid, .portfolio-bottom { gap: 35px; }
   .price-card { padding-right: 20px; padding-left: 20px; }.price-card h3 { font-size: 22px; }
-  .approach-grid, .about-grid, .faq-layout, .quote-layout { gap: 45px; }
+  .approach-grid, .about-grid, .faq-layout, .quote-layout, .review-grid { gap: 45px; }
   .header-inner { flex-wrap: wrap; justify-content: center; gap: 18px; padding: 18px 0; }.nav { justify-content: center; flex-wrap: wrap; }
   .template-grid { grid-template-columns: 1fr; }.template-card { display: grid; grid-template-columns: 1fr 1fr; }.template-preview { height: 100%; min-height: 350px; }.template-details p { min-height: 0; }
   .platform-grid { grid-template-columns: 1fr 1fr; }.platform-options { align-items: flex-start; flex-direction: column; gap: 16px; }
@@ -377,7 +387,7 @@ h1, h2, h3 { text-wrap: balance; }
   h1 { font-size: clamp(43px, 10vw, 60px); }.section { padding: 52px 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; padding-bottom: 32px; }.hero-note { margin-top: 24px; }
   .value-inner { flex-wrap: wrap; justify-content: flex-start; gap: 10px 22px; padding-top: 16px; padding-bottom: 16px; }.value-inner > span:first-child { flex-basis: 100%; }
-  .intro-grid, .portfolio-bottom, .approach-grid, .about-grid, .faq-layout, .quote-layout { grid-template-columns: 1fr; gap: 30px; }.intro-grid > p { margin: 0; }
+  .intro-grid, .portfolio-bottom, .approach-grid, .about-grid, .faq-layout, .quote-layout, .review-grid { grid-template-columns: 1fr; gap: 30px; }.intro-grid > p { margin: 0; }.review-qr-card { width: min(300px, 100%); }
   .pricing-grid, .pricing-grid-two { grid-template-columns: 1fr; gap: 35px; }.founder-grid, .starter-scope { grid-template-columns: 1fr; }.starter-scope { gap: 24px; padding: 24px; }.card-description { min-height: 0; }.section-heading { margin-bottom: 35px; }
   .cta-inner, .footer-main { align-items: flex-start; flex-direction: column; }.cta-inner h2 { margin-bottom: 12px; }.footer-links { gap: 15px 22px; }.footer-bottom { flex-direction: column; gap: 8px; }
   .page-hero { padding: 40px 0; border-radius: 0 0 24px 24px; }.page-hero > .container { grid-template-columns: 1fr; gap: 18px; }.page-hero h1 { margin: 0; font-size: clamp(40px, 9.5vw, 60px); }.page-hero p { max-width: 100%; margin: 0; padding-left: 16px; }.values-grid { grid-template-columns: 1fr; gap: 12px; }.values-grid article { padding-top: 18px; }.values-grid h3 { margin-top: 10px; }
