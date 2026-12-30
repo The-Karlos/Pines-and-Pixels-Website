@@ -98,12 +98,14 @@ function initForm(quoteForm) {
   }
 
   const endpoint = (quoteForm.dataset.endpoint || '').trim();
+  const isSpanish = document.documentElement.lang.toLowerCase().startsWith('es');
+  const sendLabel = isSpanish ? 'Enviar mi solicitud' : 'Send my request';
   const status = quoteForm.querySelector('.form-status');
   const buttonLabel = submitButton.querySelector('.button-label');
   const mailtoLink = quoteForm.querySelector('#mailto-link');
   const formNote = quoteForm.querySelector('.form-note');
   if (endpoint) {
-    buttonLabel.textContent = 'Send my request';
+    buttonLabel.textContent = sendLabel;
     if (formNote && quoteForm.dataset.sentNote) {
       formNote.textContent = quoteForm.dataset.sentNote;
     }
@@ -164,8 +166,8 @@ function initForm(quoteForm) {
 
     preparedMessage.hidden = true;
     submitButton.disabled = true;
-    buttonLabel.textContent = 'Sending…';
-    showStatus('Sending your request…', 'pending');
+    buttonLabel.textContent = isSpanish ? 'Enviando…' : 'Sending…';
+    showStatus(isSpanish ? 'Enviando su solicitud…' : 'Sending your request…', 'pending');
     const payload = Object.fromEntries(new FormData(quoteForm));
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timeout = controller ? setTimeout(() => controller.abort(), 15000) : null;
@@ -179,18 +181,20 @@ function initForm(quoteForm) {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(response.status < 500 && result.error ? result.error : '');
       quoteForm.reset();
-      showStatus('Thank you! Your request was sent. We’ll be in touch soon.', 'success');
+      showStatus(isSpanish ? '¡Gracias! Su solicitud fue enviada. Nos comunicaremos pronto.' : 'Thank you! Your request was sent. We’ll be in touch soon.', 'success');
     } catch (error) {
       prepareEmail(false);
       const reason = error && error.name !== 'AbortError' && error.message ? `${error.message} ` : '';
       showStatus(
-        `${reason}We couldn’t send your request automatically. Your message is ready below so you can email it instead.`,
+        isSpanish
+          ? `${reason}No pudimos enviar su solicitud automáticamente. Su mensaje está listo abajo para que pueda enviarlo por correo.`
+          : `${reason}We couldn’t send your request automatically. Your message is ready below so you can email it instead.`,
         'error'
       );
     } finally {
       if (timeout) clearTimeout(timeout);
       submitButton.disabled = false;
-      buttonLabel.textContent = 'Send my request';
+      buttonLabel.textContent = sendLabel;
     }
   });
 }
