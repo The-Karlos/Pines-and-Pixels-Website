@@ -11,7 +11,6 @@ const FIELDS = [
   ['website', 'Current website', { max: 300 }],
   ['service', 'Request type', { required: true, options: REQUEST_TYPES }],
   ['plan', 'Hosting or care plan', { max: 80 }],
-  ['platform', 'Preferred platform', { max: 80 }],
   ['template', 'Sample design', { max: 120 }],
   ['size', 'Website size', { max: 80 }],
   ['pages', 'Approximate pages', { max: 80 }],

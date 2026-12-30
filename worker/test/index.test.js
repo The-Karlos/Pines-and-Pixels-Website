@@ -119,7 +119,6 @@ test('sends a free checkup request with blank fields listed as not provided', as
   const sent = JSON.parse(calls[0].init.body);
   assert.equal(sent.subject, 'Website quote request: Free Online Checkup - Doe Plumbing');
   assert.match(sent.text, /Current website: Not provided/);
-  assert.match(sent.text, /Preferred platform: Not provided/);
   assert.match(sent.text, /Anything else:\nGoogle listing has old hours\./);
 });
 

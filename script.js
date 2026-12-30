@@ -89,7 +89,7 @@ function initForm(quoteForm) {
     serviceSelect.value = 'Ongoing website management';
     plan.value = selectedService;
   }
-  for (const name of ['platform', 'template']) {
+  for (const name of ['template']) {
     const field = quoteForm.elements.namedItem(name);
     const selected = parameters.get(name);
     if (field && selected && Array.from(field.options).some((option) => option.value === selected)) {
@@ -140,7 +140,6 @@ function initForm(quoteForm) {
       `Current website: ${value('website')}`,
       `Request type: ${value('service')}`,
       `Hosting or care plan: ${value('plan')}`,
-      `Preferred platform: ${value('platform')}`,
       `Sample design: ${value('template')}`,
       `Website size: ${value('size')}`,
       `Approximate pages: ${value('pages')}`,

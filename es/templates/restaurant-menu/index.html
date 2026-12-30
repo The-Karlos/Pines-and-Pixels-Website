@@ -74,7 +74,7 @@
           <button type="button" class="type-chip" data-type="sides" aria-pressed="false">Acompañamientos</button>
           <button type="button" class="type-chip" data-type="desserts" aria-pressed="false">Postres</button>
         </div>
-        <p class="menu-note" id="menu-status" aria-live="polite" style="margin-top:14px;text-align:left">Mostrando desayuno — todo.</p>
+        <p class="menu-note" id="menu-status" aria-live="polite" style="margin-top:14px;text-align:left">Mostrando desayuno - todo.</p>
       </div>
 
       <!-- BREAKFAST -->
@@ -146,7 +146,7 @@
             item.hidden = currentType !== 'all' && item.getAttribute('data-type') !== currentType;
           });
         });
-        status.textContent = 'Mostrando ' + mealLabels[currentMeal] + ' — ' + typeLabels[currentType] + '.';
+        status.textContent = 'Mostrando ' + mealLabels[currentMeal] + ' - ' + typeLabels[currentType] + '.';
       }
 
       mealTabs.forEach(function (tab) {
