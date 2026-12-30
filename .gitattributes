@@ -1,0 +1,10 @@
+# Keep secrets and local scratch files out of `git archive` exports.
+worker/.dev.vars export-ignore
+worker/.dev.vars.* export-ignore
+worker/.dev.vars.example export-ignore=false
+.dev.vars export-ignore
+.env export-ignore
+.env.* export-ignore
+.env.example export-ignore=false
+add-footer.tmp.js export-ignore
+check-canonical.tmp.js export-ignore
