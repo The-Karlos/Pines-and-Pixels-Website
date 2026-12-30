@@ -30,8 +30,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .brand-amp { font-style: italic; }
 .brand small { display: block; padding-top: 6px; font: 700 8px/1 "DM Sans", sans-serif; letter-spacing: .2em; }
 .nav { display: flex; align-items: center; gap: 33px; }
-.nav > a:not(.button) { color: var(--charcoal); font-size: 14px; font-weight: 700; text-decoration: none; }
-.nav > a:not(.button):hover, .nav > a[aria-current="page"]:not(.button) { color: var(--sage); }
+.nav > a:not(.button), .nav-dropdown > a { color: var(--charcoal); font-size: 14px; font-weight: 700; text-decoration: none; }
+.nav > a:not(.button):hover, .nav > a[aria-current="page"]:not(.button), .nav-dropdown > a:hover, .nav-dropdown > a[aria-current="page"] { color: var(--sage); }
+.nav-dropdown { position: relative; display: inline-flex; }
+.nav-dropdown > a { display: inline-flex; align-items: center; gap: 5px; }
+.nav-dropdown > a::after { content: "▾"; font-size: 10px; color: var(--sage); }
+.dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 8px); min-width: 230px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 18px 40px rgba(23, 60, 50, .16); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s, transform .18s, visibility .18s; z-index: 6; }
+.nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; }
+.dropdown-menu a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--charcoal); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.dropdown-menu a:hover, .dropdown-menu a:focus-visible { background: var(--cream); color: var(--pine); }
+@media (prefers-reduced-motion: reduce) { .dropdown-menu { transition: none; } }
 .menu-toggle { display: none; }
 .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; padding: 14px 22px; border: 1px solid var(--pine); border-radius: 999px; background: var(--pine); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
 .button:hover { background: #285548; }
