@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6G96LZS"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="El menú ficticio de Juniper Table: desayuno, almuerzo y cena, ordenable por tipo de plato. Muestra de plantilla de restaurante de Pines & Pixels.">
+  <title>Menú | Plantilla de restaurante Juniper Table</title>
+  <link rel="canonical" href="https://pinesandpixelsweb.com/es/templates/restaurant-menu/">
+  <link rel="alternate" hreflang="en" href="https://pinesandpixelsweb.com/templates/restaurant-menu/">
+  <link rel="alternate" hreflang="es" href="https://pinesandpixelsweb.com/es/templates/restaurant-menu/">
+  <link rel="alternate" hreflang="x-default" href="https://pinesandpixelsweb.com/templates/restaurant-menu/">
+  <link rel="icon" type="image/webp" href="../../../assets/pine_and_pixel_favicon.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;600;700&family=Fraunces:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../demo.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://pinesandpixelsweb.com/es/templates/restaurant-menu/#webpage",
+    "url": "https://pinesandpixelsweb.com/es/templates/restaurant-menu/",
+    "name": "Menú | Plantilla de restaurante Juniper Table",
+    "description": "El menú ficticio de Juniper Table: desayuno, almuerzo y cena, ordenable por tipo de plato. Muestra de plantilla de restaurante de Pines & Pixels.",
+    "isPartOf": {
+      "@id": "https://pinesandpixelsweb.com/#website"
+    }
+  }
+  </script>
+</head>
+<body class="cafe-demo">
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <div class="demo-banner"><a href="../restaurant/">&larr; Volver a Juniper Table</a><span>Concepto de Pines &amp; Pixels / Menú ficticio</span><a href="../../quote/?service=New%20website%20design&amp;template=Restaurant%20-%20Juniper%20Table">Haga suyo este diseño &rarr;</a><a class="lang-switch" href="../../../templates/restaurant-menu/" lang="en" hreflang="en">English</a></div>
+
+  <header class="cafe-header wrap">
+    <nav aria-label="Navegación de la página de menú"><a href="../restaurant/#menu">Resumen</a><a href="../restaurant/#visit">Horario y ubicación</a><a href="../restaurant/#story">Nuestra historia</a></nav>
+    <a class="demo-brand cafe-brand" href="../restaurant/">juniper table<small>CAFÉ / COCINA / COMUNIDAD</small></a>
+    <a class="cafe-visit" href="../restaurant/#visit">Reservar una mesa &rarr;</a>
+  </header>
+
+  <main id="main-content">
+    <section class="demo-section wrap" style="padding-top:56px">
+      <div class="cafe-section-heading">
+        <p class="kicker">EL MENÚ</p>
+        <h1 style="margin-bottom:12px">Desayuno, almuerzo<br><em>y cena</em></h1>
+        <p>Elija una comida y luego ordene por tipo de plato. En un sitio real de restaurante, aquí vive su menú completo, y aquí van las fotos de sus platos reales.</p>
+      </div>
+
+      <div class="cafe-top-actions" style="justify-content:center">
+        <a class="demo-button" href="../restaurant/#visit">Reservar una mesa</a>
+        <a class="demo-button" href="#menu-filters">Pedir en línea</a>
+        <a class="demo-button" href="https://www.google.com/maps/search/?api=1&amp;query=Juniper+Table" rel="noopener">Cómo llegar</a>
+      </div>
+      <p class="menu-note" style="margin-top:14px">Botones de muestra. Las reservas, los pedidos en línea y las indicaciones se conectarían aquí con sus servicios reales.</p>
+
+      <div id="menu-filters">
+        <div class="meal-tabs" role="group" aria-label="Elegir una comida">
+          <button type="button" class="meal-tab" data-meal="breakfast" aria-pressed="true">Desayuno</button>
+          <button type="button" class="meal-tab" data-meal="lunch" aria-pressed="false">Almuerzo</button>
+          <button type="button" class="meal-tab" data-meal="dinner" aria-pressed="false">Cena</button>
+        </div>
+        <div class="type-filters" role="group" aria-label="Ordenar por tipo de plato">
+          <button type="button" class="type-chip" data-type="all" aria-pressed="true">Todo</button>
+          <button type="button" class="type-chip" data-type="drinks" aria-pressed="false">Bebidas</button>
+          <button type="button" class="type-chip" data-type="appetizers" aria-pressed="false">Aperitivos</button>
+          <button type="button" class="type-chip" data-type="entrees" aria-pressed="false">Platos principales</button>
+          <button type="button" class="type-chip" data-type="sides" aria-pressed="false">Acompañamientos</button>
+          <button type="button" class="type-chip" data-type="desserts" aria-pressed="false">Postres</button>
+        </div>
+        <p class="menu-note" id="menu-status" aria-live="polite" style="margin-top:14px;text-align:left">Mostrando desayuno — todo.</p>
+      </div>
+
+      <!-- BREAKFAST -->
+      <section data-meal-section="breakfast" aria-label="Menú de desayuno">
+        <h2 class="menu-section-title">Desayuno</h2>
+        <div class="menu-items">
+          <article class="menu-item" data-type="drinks"><div class="menu-item-head"><h3>Latte de miel y avena</h3><span class="price">$6</span></div><p>Espresso, leche de avena, miel, un poco de canela.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su latte.</p></article>
+          <article class="menu-item" data-type="drinks"><div class="menu-item-head"><h3>Cold brew con vainilla</h3><span class="price">$5</span></div><p>Café macerado en frío lentamente, con un suave final de vainilla.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su cold brew.</p></article>
+          <article class="menu-item" data-type="appetizers"><div class="menu-item-head"><h3>Vaso de yogur y granola</h3><span class="price">$8</span></div><p>Granola de la casa, fruta de temporada, un chorro de miel.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su vaso de yogur.</p></article>
+          <article class="menu-item" data-type="entrees"><div class="menu-item-head"><h3>El plato de desayuno</h3><span class="price">$15</span></div><p>Huevos suaves, papas asadas, pan de masa madre tostado, tocino o salchicha.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su plato de desayuno.</p></article>
+          <article class="menu-item" data-type="entrees"><div class="menu-item-head"><h3>Tostada del jardín</h3><span class="price">$12</span></div><p>Pan de masa madre, aguacate machacado, hierbas, limón, hojuelas de chile.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su tostada.</p></article>
+          <article class="menu-item" data-type="sides"><div class="menu-item-head"><h3>Papas asadas</h3><span class="price">$6</span></div><p>Crujientes, con hierbas y hechas para compartir (o no).</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de sus papas asadas.</p></article>
+          <article class="menu-item" data-type="desserts"><div class="menu-item-head"><h3>Pastelito de la mañana</h3><span class="price">$5</span></div><p>Horneado en casa todos los días. Pregunte qué está caliente hoy.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su pastelito.</p></article>
+        </div>
+      </section>
+
+      <!-- LUNCH -->
+      <section data-meal-section="lunch" aria-label="Menú de almuerzo" hidden>
+        <h2 class="menu-section-title">Almuerzo</h2>
+        <div class="menu-items">
+          <article class="menu-item" data-type="drinks"><div class="menu-item-head"><h3>Té helado de la casa</h3><span class="price">$4</span></div><p>Té negro, limón, justo en su punto de dulzor.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su té helado.</p></article>
+          <article class="menu-item" data-type="appetizers"><div class="menu-item-head"><h3>Sopa del día</h3><span class="price">$9</span></div><p>Hecha fresca cada mañana. Pregunte a su mesero cuál es.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su sopa.</p></article>
+          <article class="menu-item" data-type="appetizers"><div class="menu-item-head"><h3>Ensalada picada</h3><span class="price">$11</span></div><p>Verduras, vegetales, hierbas y una vinagreta brillante.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su ensalada.</p></article>
+          <article class="menu-item" data-type="entrees"><div class="menu-item-head"><h3>Club sándwich de pavo</h3><span class="price">$14</span></div><p>Pavo asado, tocino, lechuga, tomate, pan tostado.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su club sándwich.</p></article>
+          <article class="menu-item" data-type="entrees"><div class="menu-item-head"><h3>Wrap del jardín</h3><span class="price">$12</span></div><p>Vegetales a la parrilla, hummus, verduras, tortilla caliente.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su wrap.</p></article>
+          <article class="menu-item" data-type="sides"><div class="menu-item-head"><h3>Ensalada como acompañamiento o papas fritas</h3><span class="price">$5</span></div><p>A su elección, cocinado al momento.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su acompañamiento.</p></article>
+          <article class="menu-item" data-type="desserts"><div class="menu-item-head"><h3>Galleta del día</h3><span class="price">$4</span></div><p>Horneada en tandas pequeñas. Cuando se acaban, se acaban.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su galleta.</p></article>
+        </div>
+      </section>
+
+      <!-- DINNER -->
+      <section data-meal-section="dinner" aria-label="Menú de cena" hidden>
+        <h2 class="menu-section-title">Cena</h2>
+        <div class="menu-items">
+          <article class="menu-item" data-type="drinks"><div class="menu-item-head"><h3>Limonada de la casa</h3><span class="price">$5</span></div><p>Limones frescos, ligeramente endulzada, con hielo.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su limonada.</p></article>
+          <article class="menu-item" data-type="appetizers"><div class="menu-item-head"><h3>Pan caliente con mantequilla</h3><span class="price">$6</span></div><p>De una panadería local, servido con mantequilla batida.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su pan.</p></article>
+          <article class="menu-item" data-type="appetizers"><div class="menu-item-head"><h3>Sopa de tomate asado</h3><span class="price">$10</span></div><p>Rica, suave y hecha para pan crujiente.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su sopa.</p></article>
+          <article class="menu-item" data-type="entrees"><div class="menu-item-head"><h3>Plato de pollo con hierbas</h3><span class="price">$22</span></div><p>Pollo, verduras de temporada, papas asadas.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su plato de pollo.</p></article>
+          <article class="menu-item" data-type="entrees"><div class="menu-item-head"><h3>Bowl de granos del jardín</h3><span class="price">$18</span></div><p>Granos, vegetales asados, verduras, aderezo de tahini.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su bowl.</p></article>
+          <article class="menu-item" data-type="sides"><div class="menu-item-head"><h3>Verduras de temporada</h3><span class="price">$8</span></div><p>Lo que esté fresco, cocinado de forma sencilla y bien sazonado.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de sus verduras.</p></article>
+          <article class="menu-item" data-type="desserts"><div class="menu-item-head"><h3>Postre del día</h3><span class="price">$9</span></div><p>Pregunte a su mesero: cambia con la temporada.</p><p class="item-photo-note">Marcador de foto: aquí irá la foto real de su postre.</p></article>
+        </div>
+      </section>
+
+      <div class="menu-photo-strip"><strong>¿Aún sin fotos de comida?</strong> No hay problema. En un sitio real de restaurante, cada plato de arriba llevaría una foto de su platillo real, tomada en su cocina y servido en sus platos. Hasta entonces, estas notas muestran a los clientes dónde irá lo bueno.</div>
+      <p class="menu-note" style="margin-top:18px">Menú y precios solo ilustrativos. Juniper Table es ficticio, y esta página no acepta pedidos.</p>
+      <p style="text-align:center;margin-top:22px"><a class="demo-button" href="../restaurant/#visit">Planifique su visita &rarr;</a> <a class="underlink" href="../../quote/?service=New%20website%20design&amp;template=Restaurant%20-%20Juniper%20Table">Crear un sitio de restaurante como este</a></p>
+    </section>
+  </main>
+
+  <footer class="demo-footer wrap"><span>JUNIPER TABLE / MENÚ</span><a href="../">Un concepto de Pines &amp; Pixels &rarr;</a></footer>
+
+  <script>
+    (function () {
+      var mealTabs = document.querySelectorAll('.meal-tab');
+      var typeChips = document.querySelectorAll('.type-chip');
+      var sections = document.querySelectorAll('[data-meal-section]');
+      var status = document.getElementById('menu-status');
+      var currentMeal = 'breakfast';
+      var currentType = 'all';
+      var typeLabels = { all: 'todo', drinks: 'bebidas', appetizers: 'aperitivos', entrees: 'platos principales', sides: 'acompañamientos', desserts: 'postres' }; var mealLabels = { breakfast: 'desayuno', lunch: 'almuerzo', dinner: 'cena' };
+
+      function applyFilters() {
+        sections.forEach(function (section) {
+          var isActiveMeal = section.getAttribute('data-meal-section') === currentMeal;
+          section.hidden = !isActiveMeal;
+          if (!isActiveMeal) return;
+          section.querySelectorAll('.menu-item').forEach(function (item) {
+            item.hidden = currentType !== 'all' && item.getAttribute('data-type') !== currentType;
+          });
+        });
+        status.textContent = 'Mostrando ' + mealLabels[currentMeal] + ' — ' + typeLabels[currentType] + '.';
+      }
+
+      mealTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentMeal = tab.getAttribute('data-meal');
+          mealTabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+          applyFilters();
+        });
+      });
+      typeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentType = chip.getAttribute('data-type');
+          typeChips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+          applyFilters();
+        });
+      });
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
