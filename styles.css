@@ -419,3 +419,9 @@ h1, h2, h3 { text-wrap: balance; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+@media (max-width: 700px) {
+  .nav-dropdown { display: block; }
+  .nav-dropdown > a { display: flex; padding: 12px 0; }
+  .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; pointer-events: auto; min-width: 0; margin: 0 0 8px 14px; padding: 4px 0 4px 14px; border: 0; border-left: 2px solid var(--line); border-radius: 0; box-shadow: none; background: transparent; transition: none; }
+  .dropdown-menu a { padding: 9px 0; }
+}
