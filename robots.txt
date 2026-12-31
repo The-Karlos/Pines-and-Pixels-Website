@@ -24,5 +24,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /test-sites/
 
 Sitemap: https://pinesandpixelsweb.com/sitemap.xml
