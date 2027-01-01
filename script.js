@@ -11,6 +11,31 @@ if (menuButton && navigation) {
   });
 }
 
+// Mobile browsers render some of these symbols as color emoji; the text
+// variation selector keeps the same glyphs used on desktop.
+const textGlyphs = /([↗↓☰✳★])(?!\uFE0E)/g;
+const glyphWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+const glyphNodes = [];
+while (glyphWalker.nextNode()) {
+  if (/[↗↓☰✳★]/.test(glyphWalker.currentNode.nodeValue)) glyphNodes.push(glyphWalker.currentNode);
+}
+glyphNodes.forEach((node) => { node.nodeValue = node.nodeValue.replace(textGlyphs, '$1\uFE0E'); });
+
+// On mobile the dropdown submenus collapse behind a toggle next to their link.
+document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
+  const link = dropdown.querySelector(':scope > a');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'submenu-toggle';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', `${link.textContent.trim()} submenu`);
+  toggle.addEventListener('click', () => {
+    const open = dropdown.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  link.after(toggle);
+});
+
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
