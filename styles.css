@@ -426,9 +426,9 @@ h1, h2, h3 { text-wrap: balance; }
   .dropdown-menu a { padding: 9px 0; }
 }
 
-.menu-toggle span, .nav-dropdown > a::after, .button span[aria-hidden="true"], .text-link span[aria-hidden="true"] { font-variant-emoji: text; font-family: "DM Sans", "Segoe UI Symbol", Arial, sans-serif; }
+.menu-toggle span, .nav-dropdown > a::after, .value-inner b, .button span[aria-hidden="true"], .text-link span[aria-hidden="true"] { font-variant-emoji: text; font-family: "DM Sans", "Segoe UI Symbol", Arial, sans-serif; }
 @media (max-width: 700px) {
-  .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { display: none; }
-  .nav-dropdown.is-open .dropdown-menu, .nav-dropdown.is-open:hover .dropdown-menu, .nav-dropdown.is-open:focus-within .dropdown-menu { display: block; }
+  .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { display: none; transform: none; }
+  .nav-dropdown.is-open .dropdown-menu, .nav-dropdown.is-open:hover .dropdown-menu, .nav-dropdown.is-open:focus-within .dropdown-menu { display: block; transform: none; }
   .nav-dropdown.is-open > a::after { transform: rotate(180deg); }
 }
