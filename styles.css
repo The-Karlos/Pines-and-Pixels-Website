@@ -34,7 +34,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .nav > a:not(.button):hover, .nav > a[aria-current="page"]:not(.button), .nav-dropdown > a:hover, .nav-dropdown > a[aria-current="page"] { color: var(--sage); }
 .nav-dropdown { position: relative; display: inline-flex; }
 .nav-dropdown > a { display: inline-flex; align-items: center; gap: 5px; }
-.nav-dropdown > a::after { content: "▾"; font-size: 10px; color: var(--sage); }
+.nav-dropdown > a::after { content: "▾\FE0E"; font-size: 10px; color: var(--sage); }
 .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 8px); min-width: 230px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 18px 40px rgba(23, 60, 50, .16); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s, transform .18s, visibility .18s; z-index: 6; }
 .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; }
 .dropdown-menu a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--charcoal); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -422,6 +422,13 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 700px) {
   .nav-dropdown { display: block; }
   .nav-dropdown > a { display: flex; padding: 12px 0; }
-  .dropdown-menu { position: static; transform: none; opacity: 1; visibility: visible; pointer-events: auto; min-width: 0; margin: 0 0 8px 14px; padding: 4px 0 4px 14px; border: 0; border-left: 2px solid var(--line); border-radius: 0; box-shadow: none; background: transparent; transition: none; }
+  .dropdown-menu { display: none; position: static; transform: none; opacity: 1; visibility: visible; pointer-events: auto; min-width: 0; margin: 0 0 8px 14px; padding: 4px 0 4px 14px; border: 0; border-left: 2px solid var(--line); border-radius: 0; box-shadow: none; background: transparent; transition: none; }
   .dropdown-menu a { padding: 9px 0; }
+}
+
+.menu-toggle span, .nav-dropdown > a::after, .button span[aria-hidden="true"], .text-link span[aria-hidden="true"] { font-variant-emoji: text; font-family: "DM Sans", "Segoe UI Symbol", Arial, sans-serif; }
+@media (max-width: 700px) {
+  .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { display: none; }
+  .nav-dropdown.is-open .dropdown-menu, .nav-dropdown.is-open:hover .dropdown-menu, .nav-dropdown.is-open:focus-within .dropdown-menu { display: block; }
+  .nav-dropdown.is-open > a::after { transform: rotate(180deg); }
 }

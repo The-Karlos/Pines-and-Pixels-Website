@@ -11,6 +11,18 @@ if (menuButton && navigation) {
   });
 }
 
+// On phones the first tap on a dropdown link opens its submenu; a second tap follows the link.
+document.querySelectorAll('.nav-dropdown > a').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (!window.matchMedia('(max-width: 700px)').matches) return;
+    const dropdown = link.parentElement;
+    if (!dropdown.classList.contains('is-open')) {
+      event.preventDefault();
+      dropdown.classList.add('is-open');
+    }
+  });
+});
+
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
