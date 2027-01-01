@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx wrangler@latest dev",
-    "deploy": "npx wrangler@latest deploy",
+    "dev": "npx wrangler@latest dev -c ../wrangler.toml",
+    "deploy": "npx wrangler@latest deploy -c ../wrangler.toml",
     "test": "node --test"
   }
 }
