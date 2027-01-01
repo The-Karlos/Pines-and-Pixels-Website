@@ -69,12 +69,10 @@ if (window.matchMedia && typeof Element.prototype.animate === 'function') {
 }
 
 // Shared by the quote form and the free-checkup form. Each form carries its
-// own data-endpoint, fields, status line, and prepared-email fallback.
+// own data-endpoint, fields, and status line.
 function initForm(quoteForm) {
-  const preparedMessage = quoteForm.querySelector('.prepared-message');
-  const emailCopy = quoteForm.querySelector('#email-copy');
   const submitButton = quoteForm.querySelector('button[type="submit"]');
-  if (!preparedMessage || !emailCopy || !submitButton) return;
+  if (!submitButton) return;
 
   const parameters = new URLSearchParams(window.location.search);
   const service = quoteForm.elements.namedItem('service');
@@ -102,14 +100,6 @@ function initForm(quoteForm) {
   const sendLabel = isSpanish ? 'Enviar mi solicitud' : 'Send my request';
   const status = quoteForm.querySelector('.form-status');
   const buttonLabel = submitButton.querySelector('.button-label');
-  const mailtoLink = quoteForm.querySelector('#mailto-link');
-  const formNote = quoteForm.querySelector('.form-note');
-  if (endpoint) {
-    buttonLabel.textContent = sendLabel;
-    if (formNote && quoteForm.dataset.sentNote) {
-      formNote.textContent = quoteForm.dataset.sentNote;
-    }
-  }
   const showStatus = (message, tone) => {
     status.textContent = message;
     status.dataset.tone = tone;
@@ -119,51 +109,17 @@ function initForm(quoteForm) {
   submitButton.disabled = false;
   const scriptNotice = quoteForm.querySelector('.quote-script-notice');
   if (scriptNotice) scriptNotice.hidden = true;
-  quoteForm.addEventListener('input', (event) => {
-    if (event.target !== emailCopy) {
-      preparedMessage.hidden = true;
-    }
+  quoteForm.addEventListener('input', () => {
+    status.hidden = true;
   });
-  quoteForm.addEventListener('change', () => {
-    preparedMessage.hidden = true;
-  });
-
-  const prepareEmail = (openEmailApp) => {
-    const fields = new FormData(quoteForm);
-    const value = (name) => String(fields.get(name) || '').trim() || 'Not provided';
-    const subject = `Website quote request: ${value('service')}`;
-    const body = [
-      `Name: ${value('name')}`,
-      `Business: ${value('business')}`,
-      `Email: ${value('email')}`,
-      `Phone: ${value('phone')}`,
-      `Current website: ${value('website')}`,
-      `Request type: ${value('service')}`,
-      `Hosting or care plan: ${value('plan')}`,
-      `Sample design: ${value('template')}`,
-      `Website size: ${value('size')}`,
-      `Approximate pages: ${value('pages')}`,
-      `Ideal timeline: ${value('timeline')}`,
-      `Approximate budget: ${value('budget')}`,
-      '',
-      'Anything else:',
-      value('details')
-    ].join('\r\n');
-    const mailto = `mailto:ben.deloach@pinesandpixelsweb.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    emailCopy.value = `To: ben.deloach@pinesandpixelsweb.com\r\nSubject: ${subject}\r\n\r\n${body}`;
-    if (mailtoLink) mailtoLink.href = mailto;
-    preparedMessage.hidden = false;
-    if (openEmailApp) window.location.href = mailto;
-  };
 
   quoteForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!endpoint) {
-      prepareEmail(true);
+      showStatus(isSpanish ? 'El formulario no está disponible en este momento. Por favor, escríbanos directamente por correo electrónico.' : 'The form isn’t available right now. Please email us directly.', 'error');
       return;
     }
 
-    preparedMessage.hidden = true;
     submitButton.disabled = true;
     buttonLabel.textContent = isSpanish ? 'Enviando…' : 'Sending…';
     showStatus(isSpanish ? 'Enviando su solicitud…' : 'Sending your request…', 'pending');
@@ -182,12 +138,11 @@ function initForm(quoteForm) {
       quoteForm.reset();
       showStatus(isSpanish ? '¡Gracias! Su solicitud fue enviada. Nos comunicaremos pronto.' : 'Thank you! Your request was sent. We’ll be in touch soon.', 'success');
     } catch (error) {
-      prepareEmail(false);
       const reason = error && error.name !== 'AbortError' && error.message ? `${error.message} ` : '';
       showStatus(
         isSpanish
-          ? `${reason}No pudimos enviar su solicitud automáticamente. Su mensaje está listo abajo para que pueda enviarlo por correo.`
-          : `${reason}We couldn’t send your request automatically. Your message is ready below so you can email it instead.`,
+          ? `${reason}No pudimos enviar su solicitud. Por favor, revise el formulario e inténtelo de nuevo.`
+          : `${reason}We couldn’t send your request. Please check the form and try again.`,
         'error'
       );
     } finally {

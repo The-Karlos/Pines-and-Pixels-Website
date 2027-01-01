@@ -85,7 +85,7 @@
             <div class="field"><label for="business">Nombre del negocio *</label><input id="business" name="business" autocomplete="organization" required></div>
             <div class="field"><label for="email">Correo electrónico *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
             <div class="field"><label for="phone">Número de teléfono (opcional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-            <div class="field"><label for="website">Sitio web actual, si tiene uno</label><input id="website" name="website" type="url" placeholder="https://"></div>
+            <div class="field"><label for="website">Sitio web actual, si tiene uno</label><input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="ejemplo.com"></div>
             <div class="field"><label for="service">¿Qué está buscando? *</label><select id="service" name="service" required><option value="">Seleccione un tipo de solicitud</option><option value="New website">Sitio web nuevo</option><option value="Existing website improvements">Mejoras a un sitio web existente</option><option value="Ongoing website management">Administración continua de sitios web</option></select></div>
             <div class="field"><label for="plan">Plan de alojamiento o de cuidado, si aplica</label><select id="plan" name="plan"><option value="">Ningún plan seleccionado / no sabe</option><optgroup label="Cuidado de sitios web"><option value="Basic Website Care">Cuidado básico de sitios web</option><option value="Website Management">Administración de sitios web</option><option value="Growth &amp; Optimization">Crecimiento y optimización</option></optgroup><optgroup label="Alojamiento web"><option value="Hosting Only">Solo alojamiento</option><option value="Hosting &amp; Maintenance">Alojamiento y mantenimiento</option></optgroup></select></div>
             <div class="field full"><label for="template">Un diseño de muestra que le guste</label><select id="template" name="template"><option>Home Services - Quality Home Repair</option><option>Restaurant - Juniper Table</option><option>Professional Services - Northline Advisory</option></select></div>
@@ -96,13 +96,9 @@
             <div class="field full"><label for="details">¿Algo más que le gustaría que supiéramos?</label><textarea id="details" name="details" rows="6" placeholder="¿Qué hace su negocio? ¿Qué le gustaría que hiciera su sitio web? ¿Tiene en mente alguna función o cambio?"></textarea></div>
           </div>
           <div class="form-trap" aria-hidden="true"><label for="company_site">Deje este campo vacío</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
-          <p class="form-note" id="form-note">Este formulario no se envía automáticamente sin JavaScript. El botón prepara un mensaje en su aplicación de correo; favor de revisarlo y enviarlo para completar su solicitud. Si su aplicación de correo no se abre, puede copiar el mensaje preparado abajo.</p>
-          <button class="button" type="submit" disabled><span class="button-label">Preparar mi correo electrónico</span> <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="form-note">Su solicitud va directo a nuestra bandeja de entrada, y responderemos al correo electrónico que proporcione.</p>
+          <button class="button" type="submit" disabled><span class="button-label">Enviar mi solicitud</span> <span aria-hidden="true">↗</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-          <div class="prepared-message" id="prepared-message" hidden>
-            <p>Su mensaje está listo abajo. No ha sido enviado. Si su aplicación de correo no se abrió, cópielo en un mensaje para <a href="mailto:ben.deloach@pinesandpixelsweb.com">ben.deloach@pinesandpixelsweb.com</a> y envíelo, o <a href="mailto:ben.deloach@pinesandpixelsweb.com" id="mailto-link">ábralo en su aplicación de correo</a>.</p>
-            <div class="field"><label for="email-copy">Mensaje preparado (seleccione y copie)</label><textarea id="email-copy" rows="12" readonly></textarea></div>
-          </div>
           <p class="quote-script-notice" id="quote-script-notice">Se necesita JavaScript para enviar este formulario. Si el botón no está disponible, escriba directamente a <a href="mailto:ben.deloach@pinesandpixelsweb.com">ben.deloach@pinesandpixelsweb.com</a>.</p>
         </form>
 

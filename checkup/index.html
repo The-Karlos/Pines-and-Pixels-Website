@@ -93,18 +93,14 @@
             <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="business">Business name *</label><input id="business" name="business" autocomplete="organization" required></div>
             <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="website">Your website (optional)</label><input id="website" name="website" type="url" placeholder="https://"></div>
+            <div class="field"><label for="website">Your website (optional)</label><input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="example.com"></div>
             <div class="field full"><label for="details">Comments (optional)</label><textarea id="details" name="details" rows="5" placeholder="Anything bugging you about your website or Google listing? Tell us here."></textarea></div>
           </div>
           <input type="hidden" name="service" value="Free Online Checkup">
           <div class="form-trap" aria-hidden="true"><label for="company_site">Leave this field empty</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
-          <p class="form-note" id="form-note">This form does not send automatically without JavaScript. The button prepares a message in your email app; please review and send it to complete your request. If your email app doesn’t open, you can copy the prepared message below.</p>
-          <button class="button" type="submit" disabled><span class="button-label">Prepare my email</span> <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="form-note">Your checkup request is sent straight to our inbox, and we’ll reply to the email address you provide with your recommendations.</p>
+          <button class="button" type="submit" disabled><span class="button-label">Send my request</span> <span aria-hidden="true">↗</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-          <div class="prepared-message" id="prepared-message" hidden>
-            <p>Your message is ready below. It has not been sent. If your email app didn’t open, copy it into a message to <a href="mailto:ben.deloach@pinesandpixelsweb.com">ben.deloach@pinesandpixelsweb.com</a> and send it, or <a href="mailto:ben.deloach@pinesandpixelsweb.com" id="mailto-link">open it in your email app</a>.</p>
-            <div class="field"><label for="email-copy">Prepared message (select and copy)</label><textarea id="email-copy" rows="12" readonly></textarea></div>
-          </div>
           <p class="quote-script-notice" id="quote-script-notice">JavaScript is needed to send this form. If the button is unavailable, write directly to <a href="mailto:ben.deloach@pinesandpixelsweb.com">ben.deloach@pinesandpixelsweb.com</a>.</p>
         </form>
 
