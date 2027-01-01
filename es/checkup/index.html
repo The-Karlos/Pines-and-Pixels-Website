@@ -93,18 +93,14 @@
             <div class="field"><label for="name">Su nombre *</label><input id="name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="business">Nombre del negocio *</label><input id="business" name="business" autocomplete="organization" required></div>
             <div class="field"><label for="email">Correo electrónico *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="website">Su sitio web (opcional)</label><input id="website" name="website" type="url" placeholder="https://"></div>
+            <div class="field"><label for="website">Su sitio web (opcional)</label><input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="ejemplo.com"></div>
             <div class="field full"><label for="details">Comentarios (opcional)</label><textarea id="details" name="details" rows="5" placeholder="¿Algo de su sitio web o de su perfil en Google le molesta? Cuéntenos aquí."></textarea></div>
           </div>
           <input type="hidden" name="service" value="Free Online Checkup">
           <div class="form-trap" aria-hidden="true"><label for="company_site">Deje este campo vacío</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
-          <p class="form-note" id="form-note">Este formulario no se envía automáticamente sin JavaScript. El botón prepara un mensaje en su aplicación de correo; favor de revisarlo y enviarlo para completar su solicitud. Si su aplicación de correo no se abre, puede copiar el mensaje preparado abajo.</p>
-          <button class="button" type="submit" disabled><span class="button-label">Preparar mi correo electrónico</span> <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="form-note">Su solicitud de revisión va directo a nuestra bandeja de entrada, y responderemos al correo electrónico que proporcione con nuestras recomendaciones.</p>
+          <button class="button" type="submit" disabled><span class="button-label">Enviar mi solicitud</span> <span aria-hidden="true">↗</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-          <div class="prepared-message" id="prepared-message" hidden>
-            <p>Su mensaje está listo abajo. No ha sido enviado. Si su aplicación de correo no se abrió, cópielo en un mensaje para <a href="mailto:ben.deloach@pinesandpixelsweb.com">ben.deloach@pinesandpixelsweb.com</a> y envíelo, o <a href="mailto:ben.deloach@pinesandpixelsweb.com" id="mailto-link">ábralo en su aplicación de correo</a>.</p>
-            <div class="field"><label for="email-copy">Mensaje preparado (seleccione y copie)</label><textarea id="email-copy" rows="12" readonly></textarea></div>
-          </div>
           <p class="quote-script-notice" id="quote-script-notice">Se necesita JavaScript para enviar este formulario. Si el botón no está disponible, escriba directamente a <a href="mailto:ben.deloach@pinesandpixelsweb.com">ben.deloach@pinesandpixelsweb.com</a>.</p>
         </form>
 
